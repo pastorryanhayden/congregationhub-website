@@ -19,6 +19,7 @@ class WebsiteController extends Controller
         $data = $this->api->homepage();
         App::setLocale($data['locale'] ?? 'en');
         $viewData = $this->transformer->transformHomepage($data);
+        $viewData['googleAnalyticsId'] = $data['theme']['googleAnalyticsId'] ?? null;
         $theme = $data['theme']['name'] ?? config('website.theme');
 
         return $this->render("themes::pages.{$theme}.home", $viewData);
@@ -41,6 +42,7 @@ class WebsiteController extends Controller
         }
 
         [$viewName, $viewData] = $this->transformer->transformPage($template, $path, $data);
+        $viewData['googleAnalyticsId'] = $data['theme']['googleAnalyticsId'] ?? null;
 
         return $this->render("themes::pages.{$theme}.{$viewName}", $viewData, $status);
     }
